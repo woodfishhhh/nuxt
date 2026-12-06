@@ -103,6 +103,18 @@ describe('defineNuxtModule with a Standard Schema', () => {
     await expect(module.getOptions!(undefined, fakeNuxt({ asyncModule: { token: 'invalid' } }))).rejects.toThrow('- `token`: must be valid')
   })
 
+  it('passes the output of the schema to `onUpgrade`', async () => {
+    const onUpgrade = vi.fn()
+    const module = defineNuxtModule({
+      meta: { configKey: 'upgradedModule' },
+      schema: schemas.zod,
+      onUpgrade,
+    })
+    const nuxt = fakeNuxt({ upgradedModule: { mode: 'b' } })
+    await module.onUpgrade!(nuxt, { timeout: '20' } as any, '0.1.0')
+    expect(onUpgrade).toHaveBeenCalledWith(nuxt, { enabled: true, timeout: 20, mode: 'b' }, '0.1.0')
+  })
+
   it('passes the merged options to the schema', async () => {
     const validate = vi.fn((value: unknown) => ({ value: { validated: value } }))
     const module = defineNuxtModule({

@@ -189,7 +189,10 @@ function _defineNuxtModule<
   normalizedModule.getModuleDependencies = getModuleDependencies
 
   normalizedModule.onInstall = module.onInstall
-  normalizedModule.onUpgrade = module.onUpgrade
+  if (module.onUpgrade) {
+    const onUpgrade = module.onUpgrade
+    normalizedModule.onUpgrade = async (nuxt: Nuxt, inlineOptions: Partial<TOptions>, previousVersion: string) => onUpgrade(nuxt, await getOptions(inlineOptions, nuxt) as TOptions, previousVersion)
+  }
 
   return normalizedModule as NuxtModule<TOptions, TOptionsDefaults, TWith>
 }
