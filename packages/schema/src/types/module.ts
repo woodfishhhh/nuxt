@@ -93,7 +93,7 @@ export interface ModuleDefinition<
    * A [Standard Schema](https://standardschema.dev) that validates the options merged from inline
    * options, `nuxt.config` and `defaults`. Its output is passed to `setup`.
    */
-  schema?: StandardSchema<ModuleOptions, TOptions>
+  schema?: StandardSchema<Partial<TOptions>, TOptions>
   hooks?: Partial<NuxtHooks>
   moduleDependencies?: ModuleDependencies | ((nuxt: Nuxt) => Awaitable<ModuleDependencies>)
   onInstall?: (nuxt: Nuxt) => Awaitable<void>

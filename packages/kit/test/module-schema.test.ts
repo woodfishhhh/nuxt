@@ -285,6 +285,16 @@ describe('module option types', () => {
     })
   })
 
+  it('requires the schema input of `.with()` modules to match their options', () => {
+    defineNuxtModule<{ timeout: number }>().with({
+      schema: z.object({ timeout: z.number().default(1000) }),
+    })
+    defineNuxtModule<{ timeout: number }>().with({
+      // @ts-expect-error `timeout` accepts a string
+      schema: z.object({ timeout: z.union([z.number(), z.string()]).transform(Number) }),
+    })
+  })
+
   it('types options as `ModuleOptions` when the schema declares no types', () => {
     const module = defineNuxtModule({
       schema: { '~standard': { version: 1, vendor: 'custom', validate: (value: unknown) => ({ value }), types: undefined } },
