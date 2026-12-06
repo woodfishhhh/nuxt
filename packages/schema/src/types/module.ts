@@ -2,6 +2,7 @@ import type { NuxtHooks } from './hooks.ts'
 import type { Merged } from './merge.ts'
 import type { Nuxt } from './nuxt.ts'
 import type { NuxtCompatibility } from './compatibility.ts'
+import type { StandardSchema } from './standard-schema.ts'
 
 export interface ModuleMeta {
   /** Module name. */
@@ -88,7 +89,13 @@ export interface ModuleDefinition<
 > {
   meta?: ModuleMeta
   defaults?: TOptionsDefaults | ((nuxt: Nuxt) => Awaitable<TOptionsDefaults>)
-  schema?: TOptions
+  /**
+   * A [Standard Schema](https://standardschema.dev) that validates the options merged from inline
+   * options, `nuxt.config` and `defaults`. Its output is passed to `setup`.
+   *
+   * An [`untyped`](https://github.com/unjs/untyped) schema object is deprecated.
+   */
+  schema?: StandardSchema<ModuleOptions, TOptions> | (Record<string, any> & { readonly '~standard'?: never })
   hooks?: Partial<NuxtHooks>
   moduleDependencies?: ModuleDependencies | ((nuxt: Nuxt) => Awaitable<ModuleDependencies>)
   onInstall?: (nuxt: Nuxt) => Awaitable<void>
