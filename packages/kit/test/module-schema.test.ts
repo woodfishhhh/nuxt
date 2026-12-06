@@ -285,6 +285,17 @@ describe('module option types', () => {
     })
   })
 
+  it('types options as `ModuleOptions` when the schema declares no types', () => {
+    const module = defineNuxtModule({
+      schema: { '~standard': { version: 1, vendor: 'custom', validate: (value: unknown) => ({ value }), types: undefined } },
+      defaults: { timeout: 20 },
+      setup (options) {
+        expectTypeOf(options).toEqualTypeOf<ModuleOptions>()
+      },
+    })
+    expectTypeOf(module).toEqualTypeOf<NuxtModule<ModuleOptions, Partial<ModuleOptions> & { '~input': Partial<ModuleOptions> }, false>>()
+  })
+
   it('rejects invalid defaults and schemas', () => {
     defineNuxtModule({
       schema: z.object({ timeout: z.number().default(1000) }),

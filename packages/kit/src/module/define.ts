@@ -22,8 +22,9 @@ interface ModuleSchema {
   }
 }
 
-type ModuleSchemaInput<TSchema extends ModuleSchema> = NonNullable<TSchema['~standard']['types']>['input']
-type ModuleSchemaOutput<TSchema extends ModuleSchema> = NonNullable<TSchema['~standard']['types']>['output']
+type ModuleSchemaTypes<TSchema extends ModuleSchema> = [NonNullable<TSchema['~standard']['types']>] extends [never] ? { input: ModuleOptions, output: ModuleOptions } : NonNullable<TSchema['~standard']['types']>
+type ModuleSchemaInput<TSchema extends ModuleSchema> = ModuleSchemaTypes<TSchema>['input']
+type ModuleSchemaOutput<TSchema extends ModuleSchema> = ModuleSchemaTypes<TSchema>['output']
 
 type ModuleInput<TOptions, TSchema extends ModuleSchema> = [TSchema] extends [never] ? Partial<TOptions> : Partial<ModuleSchemaInput<TSchema>>
 type ModuleOutput<TOptions, TSchema extends ModuleSchema> = [TSchema] extends [never] ? TOptions : ModuleSchemaOutput<TSchema>
