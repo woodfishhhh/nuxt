@@ -120,7 +120,7 @@ export interface NuxtModule<
     nuxt: Nuxt
   ): ModuleSetupReturn
   getOptions?: (
-    inlineOptions?: Partial<TOptions>,
+    inlineOptions?: TOptionsDefaults extends { '~input': infer TInput } ? TInput : Partial<TOptions>,
     nuxt?: Nuxt,
   ) => Promise<
     TWith extends true

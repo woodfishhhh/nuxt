@@ -278,6 +278,7 @@ describe('module option types', () => {
       false
     >>()
     expectTypeOf(module).toExtend<NuxtModule<any, any, boolean>>()
+    expectTypeOf(module.getOptions!).parameter(0).toEqualTypeOf<Partial<{ enabled?: boolean | undefined, timeout?: string | number | undefined }> | undefined>()
 
     defineNuxtModule({
       schema: z.object({ timeout: z.union([z.number(), z.string()]).transform(Number) }),
