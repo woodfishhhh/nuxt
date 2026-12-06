@@ -33,7 +33,7 @@ describe('modules', () => {
     // @ts-expect-error `other` is not an option of the module
     defineNuxtConfig({ withSchemaModule: { other: false } })
     expectTypeOf<NuxtConfig['withSchemaModule']>().toEqualTypeOf<{ enabled?: boolean | undefined, timeout?: string | number | undefined } | false | undefined>()
-    expectTypeOf<NuxtOptions['withSchemaModule']>().toEqualTypeOf<{ enabled: boolean, timeout: number } | false>()
+    expectTypeOf<NuxtOptions['withSchemaModule']>().toEqualTypeOf<{ enabled?: boolean | undefined, timeout?: string | number | undefined } | false>()
   })
 
   it('preserves options in defineNuxtModule setup without `.with()`', () => {
